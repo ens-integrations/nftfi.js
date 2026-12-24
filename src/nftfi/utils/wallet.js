@@ -24,8 +24,10 @@ class UtilsWallet {
           try {
             return await provider.send(method, params);
           } catch (e) {
-            // Ethers wraps the JSON-RPC error (v5: e.error, v6: e.info.error), viem needs the original to read revert data
-            throw e?.error || e?.info?.error || e;
+            // Ethers wraps the JSON-RPC error (v5: e.error, v5 WebSocket: e.response, v6: e.info.error).
+            // Viem needs the original to read revert data.
+            const response = typeof e?.response === 'string' ? JSON.parse(e.response) : null;
+            throw e?.error || e?.info?.error || response?.error || e;
           }
         }
       })

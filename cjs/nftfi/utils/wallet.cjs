@@ -143,7 +143,7 @@ function _getEnsClient3() {
             transport: (0, _viem.custom)({
               request: function request(_ref) {
                 return (0, _asyncToGenerator2["default"])( /*#__PURE__*/_regenerator["default"].mark(function _callee3() {
-                  var method, params, _e$info;
+                  var method, params, _e$info, response;
                   return _regenerator["default"].wrap(function _callee3$(_context3) {
                     while (1) switch (_context3.prev = _context3.next) {
                       case 0:
@@ -156,8 +156,11 @@ function _getEnsClient3() {
                       case 7:
                         _context3.prev = 7;
                         _context3.t0 = _context3["catch"](1);
-                        throw (_context3.t0 === null || _context3.t0 === void 0 ? void 0 : _context3.t0.error) || (_context3.t0 === null || _context3.t0 === void 0 ? void 0 : (_e$info = _context3.t0.info) === null || _e$info === void 0 ? void 0 : _e$info.error) || _context3.t0;
-                      case 10:
+                        // Ethers wraps the JSON-RPC error (v5: e.error, v5 WebSocket: e.response, v6: e.info.error).
+                        // Viem needs the original to read revert data.
+                        response = typeof (_context3.t0 === null || _context3.t0 === void 0 ? void 0 : _context3.t0.response) === 'string' ? JSON.parse(_context3.t0.response) : null;
+                        throw (_context3.t0 === null || _context3.t0 === void 0 ? void 0 : _context3.t0.error) || (_context3.t0 === null || _context3.t0 === void 0 ? void 0 : (_e$info = _context3.t0.info) === null || _e$info === void 0 ? void 0 : _e$info.error) || (response === null || response === void 0 ? void 0 : response.error) || _context3.t0;
+                      case 11:
                       case "end":
                         return _context3.stop();
                     }
